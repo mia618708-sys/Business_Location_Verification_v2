@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 80" width="100%" height="100%">
+  <defs>
+    <!-- BPS Blue Gradient -->
+    <linearGradient id="logoBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00A2F3" />
+      <stop offset="100%" stop-color="#007EBE" />
+    </linearGradient>
+
+    <!-- BPS Green Gradient -->
+    <linearGradient id="logoGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#76CE34" />
+      <stop offset="100%" stop-color="#55A022" />
+    </linearGradient>
+
+    <!-- BPS Orange Gradient -->
+    <linearGradient id="logoOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA238" />
+      <stop offset="100%" stop-color="#E2780C" />
+    </linearGradient>
+
+    <filter id="logoShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#001E2F" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Left Icon Mark (64x64 container) -->
+  <g transform="translate(8, 8)" filter="url(#logoShadow)">
+    <rect width="64" height="64" rx="16" fill="#F1F9FD" stroke="#DDE8ED" stroke-width="1.5" />
+    
+    <!-- Outer Location Pin -->
+    <path d="M 32 14 C 21 14, 14 21, 14 31 C 14 41, 23 50, 32 56 C 41 50, 50 41, 50 31 C 50 21, 43 14, 32 14 Z" 
+          fill="none" 
+          stroke="url(#logoBlueGrad)" 
+          stroke-width="4.5" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" />
+
+    <!-- Growth Pillar Green -->
+    <path d="M 23 37 L 23 30 C 23 28.5, 24.5 27.5, 26 27.5 C 27.5 27.5, 29 28.5, 29 30 L 29 37 Z" fill="url(#logoGreenGrad)" />
+    <path d="M 35 37 L 35 25 C 35 23.5, 36.5 22.5, 38 22.5 C 39.5 22.5, 41 23.5, 41 25 L 41 37 Z" fill="url(#logoGreenGrad)" />
+
+    <!-- Center Orange Spark -->
+    <circle cx="32" cy="30" r="4.5" fill="url(#logoOrangeGrad)" />
+  </g>
+
+  <!-- Right Text Hierarchy -->
+  <g transform="translate(84, 0)">
+    <!-- Primary Brand Heading -->
+    <text x="0" y="32" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800" fill="#006194" letter-spacing="-0.5">
+      BPS KOTA PALU
+    </text>
+
+    <!-- Subtitle / Application Domain -->
+    <text x="0" y="50" font-family="'Inter', sans-serif" font-size="11.5" font-weight="600" fill="#526A78" letter-spacing="0.2">
+      Business Spatial Recovery &amp; Verifikasi
+    </text>
+
+    <!-- 16-Digit Wilayah Pill Tag -->
+    <g transform="translate(0, 58)">
+      <rect width="90" height="15" rx="4" fill="#E5F5D9" />
+      <text x="6" y="11" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#306900">
+        KODE SLS: 7271
+      </text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Palu Business Location Maps Scraper",
+  "version": "2.4.1",
+  "description": "Ekstensi Chrome untuk otomatisasi pencarian dan penangkapan koordinat lokasi Google Maps Kota Palu.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.google.com/maps/*",
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*",
+    "https://bps-verif-location.pinnhost.my.id/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Palu Maps Scraper"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.google.com/maps/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

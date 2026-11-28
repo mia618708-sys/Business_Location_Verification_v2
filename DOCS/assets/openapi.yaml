@@ -1,0 +1,110 @@
+openapi: 3.1.0
+info:
+  title: Business Location Recovery API
+  version: 1.0.0
+servers:
+  - url: /api/v1
+paths:
+  /business-records:
+    get:
+      summary: List business records
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: search_status
+          schema: { type: string }
+        - in: query
+          name: page
+          schema: { type: integer, minimum: 1 }
+      responses:
+        '200': { description: OK }
+  /business-records/{id}:
+    get:
+      summary: Get record detail
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: OK }
+        '404': { description: Not found }
+  /business-records/{id}/search:
+    post:
+      summary: Queue a search for one record
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '202': { description: Queued }
+  /search-batches:
+    post:
+      summary: Create search batch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                filters: { type: object }
+                providers:
+                  type: array
+                  items: { type: string }
+                max_candidates_per_provider:
+                  type: integer
+                  minimum: 1
+                  maximum: 20
+      responses:
+        '202': { description: Batch created }
+    get:
+      summary: List search batches
+      responses:
+        '200': { description: OK }
+  /search-batches/{id}:
+    get:
+      summary: Get batch progress
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: OK }
+  /business-records/{id}/verifications:
+    post:
+      summary: Create verification decision
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                candidate_id: { type: integer, nullable: true }
+                status:
+                  type: string
+                  enum: [NEEDS_REVIEW, VERIFIED, REJECTED, NOT_FOUND_AFTER_REVIEW]
+                note: { type: string, nullable: true }
+      responses:
+        '201': { description: Created }
+  /duplicate-cases:
+    get:
+      summary: List duplicate review cases
+      responses:
+        '200': { description: OK }
+  /exports:
+    post:
+      summary: Create XLSX export job
+      responses:
+        '202': { description: Queued }

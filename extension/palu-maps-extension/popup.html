@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>BPS Kota Palu - Scraper Assistant</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 340px;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #F7FBFD;
+      color: #001E2F;
+      padding: 16px;
+      margin: 0;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #DDE8ED;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #006194, #007EBE);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 97, 148, 0.25);
+      color: #FFFFFF;
+    }
+
+    .logo svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .title {
+      font-weight: 800;
+      font-size: 14px;
+      color: #001E2F;
+      letter-spacing: -0.02em;
+    }
+
+    .desc {
+      font-size: 11px;
+      color: #607887;
+      margin-top: 1px;
+    }
+
+    .status {
+      font-size: 11px;
+      color: #526A78;
+      background: #F1F9FD;
+      border: 1px solid #DDE8ED;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #DDE8ED;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 12px rgba(0, 30, 47, 0.04);
+      margin-bottom: 12px;
+    }
+
+    .label {
+      display: block;
+      color: #526A78;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 8px 0 4px;
+    }
+
+    .label:first-child {
+      margin-top: 0;
+    }
+
+    input {
+      width: 100%;
+      background: #F1F9FD;
+      border: 1px solid #DDE8ED;
+      color: #001E2F;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 11.5px;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    input:focus {
+      background: #FFFFFF;
+      border-color: #006194;
+      box-shadow: 0 0 0 2px rgba(0, 97, 148, 0.12);
+    }
+
+    #pairing-code {
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: #006194;
+    }
+
+    .button {
+      width: 100%;
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      margin-top: 10px;
+      background: #006194;
+      color: #FFFFFF;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(0, 97, 148, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .button:hover {
+      background: #007EBE;
+    }
+
+    .button.secondary {
+      background: #F1F9FD;
+      border: 1px solid #DDE8ED;
+      color: #526A78;
+      box-shadow: none;
+    }
+
+    .button.secondary:hover {
+      background: #E2ECF0;
+      color: #001E2F;
+    }
+
+    .button.maps {
+      background: #FFFFFF;
+      border: 1px solid #DDE8ED;
+      color: #006194;
+      box-shadow: 0 2px 6px rgba(0, 30, 47, 0.04);
+      margin-top: 0;
+    }
+
+    .button.maps:hover {
+      background: #F1F9FD;
+    }
+
+    .success { color: #306900; }
+    .error { color: #BA1A1A; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <circle cx="12" cy="12" r="6"></circle>
+        <circle cx="12" cy="12" r="2"></circle>
+      </svg>
+    </div>
+    <div>
+      <div class="title">BPS Palu Scraper</div>
+      <div class="desc">Secure Spatial Pairing</div>
+    </div>
+  </div>
+
+  <div id="connection-status" class="status">Memeriksa status koneksi...</div>
+
+  <div class="card">
+    <label class="label" for="server-url">URL Server</label>
+    <input id="server-url" type="text" value="https://bps-verif-location.pinnhost.my.id">
+    
+    <label class="label" for="device-name">Nama Perangkat</label>
+    <input id="device-name" type="text" value="Chrome Operator">
+    
+    <label class="label" for="pairing-code">Kode Pairing</label>
+    <input id="pairing-code" type="text" maxlength="9" placeholder="ABCD-EFGH">
+    
+    <button id="connect" class="button">Hubungkan Extension</button>
+    <button id="disconnect" class="button secondary">Putuskan di Perangkat Ini</button>
+  </div>
+
+  <button id="open-maps" class="button maps">Buka Google Maps</button>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

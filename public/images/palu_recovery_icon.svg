@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F1F9FD" />
+    </linearGradient>
+
+    <!-- BPS Blue Gradient -->
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00A2F3" />
+      <stop offset="100%" stop-color="#007EBE" />
+    </linearGradient>
+
+    <!-- BPS Green Gradient -->
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#76CE34" />
+      <stop offset="100%" stop-color="#55A022" />
+    </linearGradient>
+
+    <!-- BPS Orange Gradient -->
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA238" />
+      <stop offset="100%" stop-color="#E2780C" />
+    </linearGradient>
+
+    <!-- Drop Shadow for Pin -->
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="125%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#001E2F" flood-opacity="0.12" />
+    </filter>
+    
+    <filter id="glowOrange" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#ED8A1C" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <!-- Squircle Base Canvas -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)" stroke="#DDE8ED" stroke-width="6" />
+
+  <!-- Geometric Grid Background Pattern (Spatial Data Nodes) -->
+  <g opacity="0.15" stroke="#0093DD" stroke-width="1.5" stroke-dasharray="4 6">
+    <line x1="80" y1="160" x2="432" y2="160" />
+    <line x1="80" y1="256" x2="432" y2="256" />
+    <line x1="80" y1="352" x2="432" y2="352" />
+    <line x1="160" y1="80" x2="160" y2="432" />
+    <line x1="256" y1="80" x2="256" y2="432" />
+    <line x1="352" y1="80" x2="352" y2="432" />
+    <circle cx="160" cy="160" r="3" fill="#0093DD" />
+    <circle cx="352" cy="160" r="3" fill="#0093DD" />
+    <circle cx="160" cy="352" r="3" fill="#0093DD" />
+    <circle cx="352" cy="352" r="3" fill="#0093DD" />
+  </g>
+
+  <!-- Central Symbol Group -->
+  <g filter="url(#subtleShadow)" transform="translate(0, -6)">
+    <!-- 1. Outer Modern Pin Shape (BPS Blue Arch) -->
+    <path d="M 256 96 
+             C 176 96, 120 152, 120 232 
+             C 120 304, 184 380, 256 424 
+             C 328 380, 392 304, 392 232 
+             C 392 152, 336 96, 256 96 Z" 
+          fill="none" 
+          stroke="url(#blueGrad)" 
+          stroke-width="32" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" />
+
+    <!-- 2. Left Ascending Verification Pillar (BPS Green Growth) -->
+    <path d="M 188 280 L 188 230 C 188 221, 195 214, 204 214 C 213 214, 220 221, 220 230 L 220 280 C 220 289, 213 296, 204 296 C 195 296, 188 289, 188 280 Z" 
+          fill="url(#greenGrad)" />
+    
+    <path d="M 292 280 L 292 190 C 292 181, 299 174, 308 174 C 317 174, 324 181, 324 190 L 324 280 C 324 289, 317 296, 308 296 C 299 296, 292 289, 292 280 Z" 
+          fill="url(#greenGrad)" />
+
+    <!-- 3. Dynamic Center Beacon & Triangulation Spark (BPS Orange Spark of Recovery) -->
+    <circle cx="256" cy="224" r="32" fill="url(#orangeGrad)" filter="url(#glowOrange)" />
+    
+    <!-- Central Pin Focus Dot -->
+    <circle cx="256" cy="224" r="14" fill="#FFFFFF" opacity="0.95" />
+    
+    <!-- Spatial Data Coordinate Radii -->
+    <circle cx="256" cy="224" r="54" fill="none" stroke="#ED8A1C" stroke-width="3" stroke-dasharray="6 6" opacity="0.6" />
+  </g>
+
+  <!-- Precision Baseline GPS Ring Marker -->
+  <ellipse cx="256" cy="434" rx="48" ry="12" fill="#001E2F" opacity="0.08" />
+</svg>
